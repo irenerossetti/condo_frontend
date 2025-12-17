@@ -19,13 +19,29 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-// Si el backend responde 401 → limpiar sesión y mandar a /login
+// Si el backend responde 401 → registrar logout por expiración y limpiar sesión
 api.interceptors.response.use(
   (r) => r,
-  (err) => {
+  async (err) => {
     const status = err?.response?.status;
     if (status === 401) {
+      // Intentar registrar logout por expiración antes de limpiar
+      try {
+        const token = localStorage.getItem("access");
+        if (token) {
+          await axios.post(
+            `${base}auth/logout/`,
+            { logout_type: 'expired' },
+            { headers: { Authorization: `Bearer ${token}` } }
+          ).catch(() => {}); // Ignorar errores
+        }
+      } catch (e) {
+        // Ignorar errores al registrar logout
+      }
+      
       localStorage.removeItem("access");
+      localStorage.removeItem("refresh");
+      
       if (!location.pathname.startsWith("/login")) {
         location.assign("/login");
       }
@@ -33,3 +49,6 @@ api.interceptors.response.use(
     return Promise.reject(err);
   }
 );
+
+// Export default para compatibilidad con imports antiguos
+export default api;

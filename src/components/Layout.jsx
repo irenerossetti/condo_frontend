@@ -15,6 +15,7 @@ const pageMap = {
   "/fees": "Cuotas",
   "/reservations": "Reservas",
   "/maintenance": "Mantenimiento",
+  "/chat": "Chat",
   "/users": "Usuarios",
   "/units": "Unidades",
   "/reports": "Reportes",
@@ -31,7 +32,15 @@ export default function Layout() {
   const menuRef = useRef(null); // Para detectar clics fuera del menú
 
   useEffect(() => {
-    fetchMe().then(setMe).catch(() => navigate("/login", { replace: true }));
+    fetchMe()
+      .then(setMe)
+      .catch((error) => {
+        console.error("Error fetching user data:", error);
+        // Solo redirigir si es un error 401 (no autenticado)
+        if (error?.response?.status === 401) {
+          navigate("/login", { replace: true });
+        }
+      });
   }, [navigate]);
 
   useEffect(() => {
@@ -75,13 +84,21 @@ export default function Layout() {
           <NavLink to="/fees" className={s}>💳 Cuotas</NavLink>
           <NavLink to="/reservations" className={s}>📅 Reservas</NavLink>
           <NavLink to="/maintenance" className={s}>🛠️ Mantenimiento</NavLink>
+          <NavLink to="/chat" className={s}>💬 Chat</NavLink>
           
           {isAdmin && (
             <>
               <NavLink to="/users" className={s}>👥 Usuarios</NavLink>
               <NavLink to="/units" className={s}>🏢 Unidades</NavLink>
               <NavLink to="/reports" className={s}>📄 Reportes</NavLink>
+              <NavLink to="/advanced-reports" className={s}>📊 Reportes Avanzados</NavLink>
               <NavLink to="/activity-log" className={s}>📋 Bitácora</NavLink>
+              
+              {/* Sección de IA */}
+              <div className="nav-section-title">🤖 Inteligencia Artificial</div>
+              <NavLink to="/access-control" className={s}>🔐 Control de Acceso</NavLink>
+              <NavLink to="/visitors" className={s}>🚶 Visitantes</NavLink>
+              <NavLink to="/security-ai" className={s}>🛡️ Seguridad IA</NavLink>
             </>
           )}
         </nav>

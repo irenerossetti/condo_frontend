@@ -12,8 +12,14 @@ export async function login(arg1, arg2) {
 
 // 👈 Función de logout que llama al backend
 export async function logout() {
-  await api.post("auth/logout/");
-  clearSession();
+  try {
+    // Enviar logout_type='manual' para indicar que fue intencional
+    await api.post("auth/logout/", { logout_type: 'manual' });
+  } catch (error) {
+    console.error('Error al registrar logout:', error);
+  } finally {
+    clearSession();
+  }
 }
 
 export function clearSession() {

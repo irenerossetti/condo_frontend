@@ -4,9 +4,16 @@ import { Link } from "react-router-dom";
 import { listNotices } from "../services/notices";
 import { listMyFees } from "../services/fees";
 import { listMaintenanceRequests } from "../services/maintenance";
-import { getDashboardStats, financeReport } from "../services/reports"; // ✅ un solo import
-import FeesChart from "../components/FeesChart";
+import { getDashboardStats, financeReport } from "../services/reports";
 import { fetchMe } from "../services/me";
+import {
+  FeesStatusChart,
+  UsersDistributionChart,
+  MaintenanceChart,
+  VisitorsChart,
+  SecurityIncidentsChart
+} from "../components/DashboardCharts";
+import "./Dashboard.css";
 
 function formatRelativeTime(dateString) {
   if (!dateString) return "";
@@ -70,6 +77,8 @@ export default function Dashboard() {
           ]);
 
         if (userIsAdmin) {
+          console.log('📊 Stats Data:', statsData);
+          console.log('📈 Charts Data:', statsData?.charts);
           setStats(statsData);
           setChartData(reportData);
         }
@@ -146,8 +155,12 @@ export default function Dashboard() {
       <h1>Dashboard</h1>
       <p className="muted">Bienvenido al sistema de gestión Smart Condominium</p>
 
-      {/* SECCIÓN DE KPIs */}
-      <section className="kpis" style={{ marginTop: 12 }}>
+      {/* 👇 Sección de KPIs con nuevas tarjetas 👇 */}
+      <section
+        className="kpis"
+        style={{ marginTop: 12, gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))" }}
+      >
+        {/* Tarjetas existentes */}
         <div className="kpi">
           <h4>Total Usuarios</h4>
           <div className="big">{stats?.total_users ?? 0}</div>
@@ -166,16 +179,71 @@ export default function Dashboard() {
           <h4>Reportes Abiertos</h4>
           <div className="big">{stats?.open_maintenance_requests ?? 0}</div>
         </div>
+
+        {/* --- Nuevas tarjetas --- */}
+        <div className="kpi" style={{ background: "linear-gradient(135deg, #fff1f2, #ffe4e6)" }}>
+          <h4 style={{ color: "#9f1239" }}>Tasa de Morosidad</h4>
+          <div className="big" style={{ color: "#be123c" }}>
+            {stats?.delinquency_rate ?? 0}%
+          </div>
+          <small className="muted">Del total emitido, este % está pendiente de pago.</small>
+        </div>
+        <div className="kpi" style={{ background: "linear-gradient(135deg, #f0fdf4, #dcfce7)" }}>
+          <h4 style={{ color: "#166534" }}>Tasa de Cobranza</h4>
+          <div className="big" style={{ color: "#16a34a" }}>
+            {stats?.collection_rate ?? 0}%
+          </div>
+          <small className="muted">Del total emitido, este % ya ha sido cobrado.</small>
+        </div>
       </section>
 
-      {/* 📈 NUEVA SECCIÓN: GRÁFICA FINANCIERA (solo ADMIN) */}
-      {isAdmin && chartData && (
-        <section className="card" style={{ marginTop: "24px" }}>
-          <h3>Resumen Financiero (Últimos 6 Meses)</h3>
-          <div style={{ height: "300px" }}>
-            <FeesChart reportData={chartData} />
-          </div>
-        </section>
+      {/* 📈 GRÁFICAS (solo ADMIN) */}
+      {isAdmin && (
+        <div className="dashboard-charts-section">
+          <h2>📊 Estadísticas y Gráficas</h2>
+          {!stats?.charts ? (
+            <div className="chart-loading">
+              <p>Cargando datos de gráficas...</p>
+              <p className="debug-info">
+                Debug: isAdmin={isAdmin.toString()}, hasStats={!!stats}, hasCharts={!!stats?.charts}
+              </p>
+            </div>
+          ) : (
+            <>
+              {/* Fila 1: Cuotas y Usuarios */}
+              <section className="columns" style={{ marginTop: 16 }}>
+                <div className="chart-container">
+                  <h3>📊 Cuotas por Estado</h3>
+                  <FeesStatusChart data={stats.charts.fees_by_status} />
+                </div>
+                <div className="chart-container">
+                  <h3>👥 Distribución de Usuarios</h3>
+                  <UsersDistributionChart data={stats.charts.users_by_role} />
+                </div>
+              </section>
+
+              {/* Fila 2: Mantenimiento y Visitantes */}
+              <section className="columns" style={{ marginTop: 16 }}>
+                <div className="chart-container">
+                  <h3>🔧 Mantenimiento por Categoría</h3>
+                  <MaintenanceChart data={stats.charts.maintenance_by_category} />
+                </div>
+                <div className="chart-container">
+                  <h3>🚶 Visitantes (Últimos 6 Meses)</h3>
+                  <VisitorsChart data={stats.charts.visitors_by_month} />
+                </div>
+              </section>
+
+              {/* Fila 3: Incidentes de Seguridad */}
+              <section style={{ marginTop: 16 }}>
+                <div className="chart-container">
+                  <h3>🚨 Incidentes de Seguridad por Tipo</h3>
+                  <SecurityIncidentsChart data={stats.charts.incidents_by_type} />
+                </div>
+              </section>
+            </>
+          )}
+        </div>
       )}
 
       {/* ACCIONES RÁPIDAS + ACTIVIDAD RECIENTE */}

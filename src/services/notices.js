@@ -23,3 +23,11 @@ export async function listNoticeCategories() {
   const { data } = await api.get("notice-categories/");
   return data;
 }
+
+// ... (tus otras funciones: listNotices, createNotice, etc.)
+
+// 👇 AÑADE ESTA NUEVA FUNCIÓN 👇
+export async function markNoticeAsViewed(id) {
+  // No necesitamos la respuesta, solo hacemos la petición
+  await api.post(`notices/${id}/mark_as_viewed/`);
+}

@@ -6,6 +6,9 @@ export async function listUnits(params = {}) {
   return data;
 }
 
+// Alias para compatibilidad
+export const getUnits = listUnits;
+
 // --- 👇 AÑADE ESTA NUEVA FUNCIÓN ---
 export async function getUnitDetails(id) {
   const { data } = await api.get(`units/${id}/`);

@@ -4,7 +4,7 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Protected from "./components/Protected.jsx";
 import AdminRoute from "./components/AdminRoute.jsx";
 import Layout from "./components/Layout.jsx";
-import ActivityLog from "./pages/ActivityLog.jsx"; // Importa
+import ActivityLog from "./pages/ActivityLog.jsx";
 import Login from "./pages/Login.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
 import MyAccount from "./pages/MyAccount.jsx";
@@ -14,8 +14,14 @@ import Maintenance from "./pages/Maintenance.jsx";
 import Users from "./pages/Users.jsx";
 import Units from "./pages/Units.jsx";
 import Reports from "./pages/Reports.jsx";
+import Reservations from "./pages/Reservations.jsx";
+// Páginas de IA
+import AccessControl from "./pages/AccessControl.jsx";
+import Visitors from "./pages/Visitors.jsx";
+import SecurityAI from "./pages/SecurityAI.jsx";
+import Chat from "./pages/Chat.jsx";
+import AdvancedReports from "./pages/AdvancedReports.jsx";
 import { Toaster } from 'react-hot-toast';
-import Reservations from "./pages/Reservations.jsx"; // <-- Importa
 
 export default function App() {
   return (
@@ -37,12 +43,18 @@ export default function App() {
             <Route path="/notices" element={<Notices />} />
             <Route path="/fees" element={<Fees />} />
             <Route path="/maintenance" element={<Maintenance />} />
+            <Route path="/chat" element={<Chat />} />
             {/* solo admin */}
             <Route element={<AdminRoute />}>
               <Route path="/users" element={<Users />} />
               <Route path="/units" element={<Units />} />
               <Route path="/reports" element={<Reports />} />
+              <Route path="/advanced-reports" element={<AdvancedReports />} />
               <Route path="/reservations" element={<Reservations />} />
+              {/* Rutas de IA */}
+              <Route path="/access-control" element={<AccessControl />} />
+              <Route path="/visitors" element={<Visitors />} />
+              <Route path="/security-ai" element={<SecurityAI />} />
             </Route>
           </Route>
         </Route>

@@ -1,0 +1,231 @@
+/* src/pages/ActivityLog.css */
+
+.activity-log-page {
+  padding: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.activity-log-header {
+  margin-bottom: 24px;
+}
+
+.activity-log-header h1 {
+  margin: 0 0 8px 0;
+  font-size: 28px;
+  color: #1a1a1a;
+}
+
+.activity-log-subtitle {
+  color: #666;
+  font-size: 14px;
+}
+
+.activity-log-controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.activity-log-search {
+  flex: 1;
+  min-width: 300px;
+  max-width: 500px;
+  padding: 10px 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.activity-log-search:focus {
+  outline: none;
+  border-color: #4CAF50;
+  box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+}
+
+.activity-log-pagination {
+  display: flex;
+  gap: 8px;
+}
+
+.activity-log-btn {
+  padding: 10px 20px;
+  border: 1px solid #ddd;
+  background: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.activity-log-btn:hover:not(:disabled) {
+  background: #f5f5f5;
+  border-color: #4CAF50;
+}
+
+.activity-log-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.activity-log-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.activity-log-table thead {
+  background: #f8f9fa;
+}
+
+.activity-log-table th {
+  padding: 16px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 13px;
+  color: #555;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+.activity-log-table td {
+  padding: 16px;
+  border-bottom: 1px solid #f0f0f0;
+  vertical-align: top;
+}
+
+.activity-log-table tbody tr:hover {
+  background: #f9f9f9;
+}
+
+.activity-log-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.log-user-name {
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 2px;
+}
+
+.log-username {
+  font-size: 12px;
+  color: #888;
+}
+
+.log-action-title {
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 6px;
+}
+
+.log-action-description {
+  font-size: 13px;
+  color: #555;
+  margin-bottom: 4px;
+}
+
+.log-action-path {
+  font-size: 11px;
+  color: #888;
+  font-family: 'Courier New', monospace;
+  background: #f5f5f5;
+  padding: 2px 6px;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+.log-ip-badge {
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  padding: 4px 10px;
+  background: #e8f5e9;
+  color: #2e7d32;
+  border-radius: 6px;
+  display: inline-block;
+  font-weight: 500;
+}
+
+.log-user-agent {
+  max-width: 200px;
+  font-size: 11px;
+  color: #666;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.log-timestamp {
+  white-space: nowrap;
+  font-size: 13px;
+  color: #555;
+}
+
+.log-empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: #999;
+}
+
+.log-loading {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+}
+
+/* Badges para diferentes tipos de acciones */
+.action-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.action-badge.login {
+  background: #e3f2fd;
+  color: #1976d2;
+}
+
+.action-badge.logout {
+  background: #fff3e0;
+  color: #f57c00;
+}
+
+.action-badge.logout-expired {
+  background: #ffebee;
+  color: #c62828;
+}
+
+.action-badge.create {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.action-badge.update {
+  background: #fff9c4;
+  color: #f57f17;
+}
+
+.action-badge.delete {
+  background: #ffebee;
+  color: #c62828;
+}
+
+.action-badge.ai {
+  background: #f3e5f5;
+  color: #7b1fa2;
+}
+
+.action-badge.security {
+  background: #ffebee;
+  color: #d32f2f;
+}
